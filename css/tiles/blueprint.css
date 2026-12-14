@@ -1,0 +1,162 @@
+/* Tegel: blueprint — diep blauw met isometrische panelen (Woordzoeker · Eten) */
+
+.art-blueprint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3427ee 0%, #2e21dd 45%, #2418c0 100%);
+  font-family: var(--font-sans);
+  color: #fff;
+}
+.bp-glow {
+  position: absolute;
+  right: -10cqw;
+  top: -20cqw;
+  width: 60cqw;
+  height: 60cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(130, 150, 255, 0.35), transparent 65%);
+}
+
+.bp-pill {
+  position: absolute;
+  top: 2.6cqw;
+  left: 2.6cqw;
+  z-index: 3;
+  padding: 0.5cqw;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.bp-pill span {
+  display: block;
+  padding: 0.8cqw 1.8cqw;
+  border-radius: 99px;
+  background: #cdd6ff;
+  color: #2e21dd;
+  font-size: 1.4cqw;
+  font-weight: 700;
+}
+
+.bp-scene {
+  position: absolute;
+  left: 6cqw;
+  top: 1cqw;
+  width: 84cqw;
+  height: 50cqw;
+  perspective: 140cqw;
+}
+.bp-stack {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(-38deg);
+  transition: transform 0.9s var(--ease-out);
+}
+.tile:hover .bp-stack { transform: rotateX(52deg) rotateZ(-34deg); }
+
+.bp-panel {
+  position: absolute;
+  padding: 1.8cqw;
+  border-radius: 1.8cqw;
+  background: linear-gradient(145deg, #2a27a0, #1d1a7a);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 4cqw 4cqw -1cqw rgba(10, 6, 80, 0.55);
+}
+.bp-panel--back { left: 47cqw; top: -1cqw; width: 24cqw; height: 27cqw; transform: translateZ(2cqw); }
+.bp-panel--mid { left: 44cqw; top: 31cqw; width: 26cqw; height: 15cqw; transform: translateZ(5cqw); display: flex; align-items: center; gap: 2cqw; }
+.bp-panel--mid .bp-label { margin: 0; }
+.bp-panel--front { left: 6cqw; top: 9cqw; width: 33cqw; height: 29cqw; transform: translateZ(9cqw); }
+
+.bp-label {
+  display: block;
+  margin-bottom: 1.2cqw;
+  font-size: 1.3cqw;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.bp-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 2cqw;
+  line-height: 1.75;
+}
+.bp-panel li { display: flex; align-items: center; gap: 1cqw; }
+.bp-panel li::before {
+  content: '';
+  width: 1.1cqw;
+  height: 1.1cqw;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.bp-panel li.is-done { color: rgba(255, 255, 255, 0.45); text-decoration: line-through; }
+.bp-panel li.is-done::before { background: #6ddfa1; border-color: #6ddfa1; }
+
+.bp-gauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8.5cqw;
+  height: 8.5cqw;
+}
+.bp-gauge__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#f26837 0 37%, #ffd2bf 37% 38%, rgba(255, 255, 255, 0.14) 38%);
+  -webkit-mask: radial-gradient(circle, transparent 54%, #000 55%);
+          mask: radial-gradient(circle, transparent 54%, #000 55%);
+}
+.bp-gauge b {
+  position: relative;
+  font-size: 2cqw;
+  font-weight: 700;
+}
+
+.bp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: 1fr;
+  height: 100%;
+}
+.bp-grid i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 2.3cqw;
+  color: rgba(255, 255, 255, 0.85);
+}
+.bp-grid i.is-on { color: #1d1a7a; font-weight: 800; }
+.bp-grid i.is-on--0 { background: #6ddfa1; }
+.bp-grid i.is-on--1 { background: #ffc94d; }
+.bp-grid i.is-on--2 { background: #ff9ac2; }
+.bp-grid i.is-on:not(.is-on + .is-on) { border-radius: 99px 0 0 99px; }
+.bp-grid i.is-on:has(+ i:not(.is-on)),
+.bp-grid i.is-on:last-child { border-radius: 0 99px 99px 0; }
+
+.bp-side {
+  position: absolute;
+  right: 3cqw;
+  top: 3cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5cqw;
+  font-size: 1.3cqw;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.bp-title {
+  position: absolute;
+  left: 3cqw;
+  bottom: 2.4cqw;
+  font-size: 8.2cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}

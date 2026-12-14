@@ -1,0 +1,173 @@
+/* =========================================================================
+   woordzoeker.css — opmaak van het letterraster en de woordenlijst
+   ========================================================================= */
+
+.woordzoeker-page {
+  --accent: var(--violet);
+  --ws-size: min(600px, calc(100vw - 40px), calc(100dvh - 250px));
+}
+
+.woordzoeker-page .toolbar { flex-direction: column; gap: 8px; max-width: 100%; }
+
+.ws-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.ws-board-panel {
+  width: auto;
+  padding: clamp(10px, 1.6vw, 18px);
+}
+
+/* ---------- Raster ---------- */
+.ws-board {
+  position: relative;
+  width: max(300px, var(--ws-size));
+  aspect-ratio: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ws-letters {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-rows: repeat(var(--n), 1fr);
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* slepen op touchscreens zonder te scrollen */
+  cursor: pointer;
+}
+
+.ws-cell {
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: calc(max(300px, var(--ws-size)) / var(--n) * 0.48);
+  line-height: 1;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.ws-cell.is-found { color: #1d1b3a; font-weight: 700; }
+
+.ws-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.ws-overlay line {
+  stroke-width: 0.78;
+  stroke-linecap: round;
+}
+.ws-found { opacity: 0.6; }
+
+.ws-selection {
+  stroke: var(--accent);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.ws-selection.is-visible { opacity: 0.28; }
+.ws-selection.is-miss {
+  stroke: var(--danger);
+  animation: ws-miss 0.32s ease;
+}
+@keyframes ws-miss {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-0.12px); }
+  75% { transform: translateX(0.12px); }
+}
+
+/* ---------- Woordenlijst ---------- */
+.ws-side {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ws-side__status .chip { background: rgba(23, 21, 43, 0.06); }
+
+.ws-wordlist__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ws-wordlist__head h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 26px;
+}
+.ws-count {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.ws-progress {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(23, 21, 43, 0.08);
+  overflow: hidden;
+}
+.ws-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.4s var(--ease-out);
+}
+
+.ws-words {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-word {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.ws-word__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-faint);
+  transition: background 0.2s, border-color 0.2s;
+}
+.ws-word.is-found {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.ws-word.is-found .ws-word__dot {
+  background: var(--dot);
+  border-color: var(--dot);
+}
+
+.ws-tip {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 960px) {
+  .woordzoeker-page { --ws-size: min(600px, calc(100vw - 48px)); }
+  .ws-side { width: max(300px, calc(var(--ws-size) + 32px)); }
+  .ws-words { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}

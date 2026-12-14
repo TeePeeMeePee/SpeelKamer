@@ -1,0 +1,157 @@
+/* Tegel: forest — donker & organisch (Sudoku · Lastig) */
+
+.art-forest {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 30%, #4b4520 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 85%, #2c3313 0%, transparent 45%),
+    #1a180c;
+  font-family: var(--font-sans);
+  color: #f3efe6;
+}
+
+.fo-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+
+.fo-light {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 9, 4, 0.75) 0%, rgba(10, 9, 4, 0.25) 45%, transparent 70%),
+    radial-gradient(ellipse at 90% 10%, rgba(255, 230, 160, 0.18), transparent 50%);
+}
+
+.fo-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2.2cqw);
+}
+.fo-bokeh--1 { left: -4cqw; top: 6cqw; width: 14cqw; height: 18cqw; background: #4f6a1e; opacity: 0.8; }
+.fo-bokeh--2 { left: 6cqw; bottom: -6cqw; width: 18cqw; height: 14cqw; background: #3c5a17; opacity: 0.7; }
+.fo-bokeh--3 { right: 32cqw; bottom: -4cqw; width: 10cqw; height: 10cqw; background: #6b7a2a; opacity: 0.5; }
+
+.fo-badge {
+  position: absolute;
+  top: 2cqw;
+  left: 2cqw;
+  display: grid;
+  place-items: center;
+  width: 4.2cqw;
+  height: 4.2cqw;
+  border-radius: 1.1cqw;
+  background: #efe9da;
+  color: #1a180c;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.6cqw;
+  line-height: 1;
+}
+
+.fo-title {
+  position: absolute;
+  top: 7.5cqw;
+  left: 3.2cqw;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 6.4cqw;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.fo-sub {
+  position: absolute;
+  top: 16.5cqw;
+  left: 3.2cqw;
+  font-size: 1.75cqw;
+  line-height: 1.35;
+  color: rgba(243, 239, 230, 0.85);
+}
+
+.fo-thumb {
+  position: absolute;
+  left: 3.2cqw;
+  bottom: 3cqw;
+  width: 22cqw;
+  height: 13cqw;
+  border: 0.45cqw solid #f5a524;
+  border-radius: 1.6cqw;
+  overflow: hidden;
+  background: linear-gradient(180deg, #b7beb6 0%, #8d988c 55%, #56654f 100%);
+}
+.fo-thumb__trees {
+  position: absolute;
+  inset: auto 0 0;
+  height: 60%;
+  background:
+    radial-gradient(ellipse at 15% 100%, #3d4d33 0 30%, transparent 31%),
+    radial-gradient(ellipse at 40% 100%, #4c5d40 0 26%, transparent 27%),
+    radial-gradient(ellipse at 85% 100%, #354430 0 34%, transparent 35%);
+}
+.fo-thumb__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-left: 3.4cqw solid #f5a524;
+  border-top: 2.1cqw solid transparent;
+  border-bottom: 2.1cqw solid transparent;
+  transform: translate(-35%, -50%);
+  filter: drop-shadow(0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.35));
+}
+
+.fo-device {
+  position: absolute;
+  right: -7cqw;
+  top: 8cqw;
+  width: 31cqw;
+  height: 41cqw;
+  padding: 1.6cqw;
+  border-radius: 3.2cqw;
+  background: linear-gradient(160deg, #f7f4ec, #d9d4c6);
+  box-shadow: -2cqw 3cqw 5cqw rgba(0, 0, 0, 0.55), inset 0 0 0 0.25cqw rgba(255, 255, 255, 0.6);
+  transform: rotate(-11deg);
+  transition: transform 0.8s var(--ease-out);
+}
+.tile:hover .fo-device { transform: rotate(-8deg) translateX(-1cqw); }
+.fo-screen {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  width: 100%;
+  height: 100%;
+  border-radius: 2cqw;
+  overflow: hidden;
+  background: #fbfaf6;
+  box-shadow: inset 0 0 0 1px rgba(26, 24, 12, 0.15);
+}
+.fo-screen i {
+  display: grid;
+  place-items: center;
+  border-right: 1px solid rgba(26, 24, 12, 0.1);
+  border-bottom: 1px solid rgba(26, 24, 12, 0.1);
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: 2.6cqw;
+  color: #2a2818;
+}
+.fo-screen i:nth-child(6n + 3) { border-right: 2px solid rgba(26, 24, 12, 0.35); }
+.fo-screen i:nth-child(n + 13):nth-child(-n + 18) { border-bottom: 2px solid rgba(26, 24, 12, 0.35); }
+
+.fo-leaf {
+  position: absolute;
+  top: 14cqw;
+  right: 29cqw;
+  width: 5cqw;
+  transform: rotate(28deg);
+  filter: drop-shadow(0 1cqw 1cqw rgba(0, 0, 0, 0.45));
+  transition: transform 1s var(--ease-out);
+}
+.tile:hover .fo-leaf { transform: rotate(18deg) translateY(1cqw); }

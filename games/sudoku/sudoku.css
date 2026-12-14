@@ -1,0 +1,221 @@
+/* =========================================================================
+   sudoku.css — opmaak van het raster, de cijferknoppen en het gereedschap
+   ========================================================================= */
+
+.sudoku-page {
+  --accent: var(--blue-bright);
+  --cell-line: #d9dcea;
+  --box-line: #2b2f55;
+  --board-size: min(560px, calc(100vw - 28px), calc(100dvh - 300px));
+}
+
+.sudoku-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.sudoku-board-panel {
+  width: auto;
+  padding: clamp(8px, 1.6vw, 16px);
+}
+
+/* ---------- Raster ---------- */
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: max(300px, var(--board-size));
+  aspect-ratio: 1;
+  border: 2.5px solid var(--box-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  user-select: none;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--cell-line);
+  border-bottom: 1px solid var(--cell-line);
+  background: #fff;
+  font-size: calc(max(300px, var(--board-size)) / 9 * 0.52);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cell:nth-child(9n) { border-right: 0; }
+.cell:nth-child(n + 73) { border-bottom: 0; }
+.cell.edge-right { border-right: 2.5px solid var(--box-line); }
+.cell.edge-bottom { border-bottom: 2.5px solid var(--box-line); }
+.cell:focus-visible { outline: none; }
+
+.cell.is-given { color: var(--ink); font-weight: 600; }
+.cell.is-peer { background: rgba(40, 88, 255, 0.06); }
+.cell.is-same { background: rgba(40, 88, 255, 0.18); }
+.cell.is-selected {
+  background: rgba(40, 88, 255, 0.28);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.cell.is-wrong { color: var(--danger); }
+.cell.is-wrong:not(.is-selected) { background: rgba(229, 72, 77, 0.1); }
+.cell.is-hint { color: #7a4fd6; }
+
+.cell__value { pointer-events: none; }
+
+.cell__notes {
+  position: absolute;
+  inset: 6%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  font-size: calc(max(300px, var(--board-size)) / 9 * 0.24);
+  font-weight: 600;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+.cell__notes .is-match {
+  color: #fff;
+  background: var(--accent);
+  border-radius: 4px;
+  width: 92%;
+  text-align: center;
+}
+
+/* ---------- Zijpaneel ---------- */
+.sudoku-side {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.sudoku-status {
+  display: flex;
+  gap: 8px;
+}
+.sudoku-status .chip { background: rgba(23, 21, 43, 0.06); }
+.sudoku-keys {
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.sudoku-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.tool {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 2px 8px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: background 0.15s, color 0.15s;
+}
+.tool:hover { background: rgba(23, 21, 43, 0.05); color: var(--ink); }
+.tool[disabled] { opacity: 0.35; pointer-events: none; }
+.tool__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(23, 21, 43, 0.06);
+}
+.tool.is-active { color: var(--accent); }
+.tool.is-active .tool__icon { background: var(--accent); color: #fff; }
+.tool__badge {
+  position: absolute;
+  top: 4px;
+  right: 10%;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ink-faint);
+  color: #fff;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.tool.is-active .tool__badge { background: var(--accent); }
+
+.digits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.digit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.15;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: rgba(40, 88, 255, 0.08);
+  color: var(--accent);
+  transition: background 0.15s, transform 0.08s;
+  -webkit-tap-highlight-color: transparent;
+}
+.digit:hover { background: rgba(40, 88, 255, 0.16); }
+.digit:active { transform: scale(0.95); }
+.digit__value {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  line-height: 1;
+}
+.digit__left {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+.digit.is-done { opacity: 0.3; pointer-events: none; }
+
+/* ---------- Smalle schermen: knoppen onder het bord ---------- */
+@media (max-width: 920px) {
+  .sudoku-page { --board-size: min(560px, calc(100vw - 40px), calc(100dvh - 330px)); }
+  .sudoku-side {
+    width: max(300px, calc(var(--board-size) + 32px));
+    gap: 12px;
+  }
+  .sudoku-status { justify-content: center; }
+  .digits { grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  .digit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    aspect-ratio: auto;
+    height: 64px;
+  }
+  .digit__value { font-size: 32px; }
+  .digit__left { position: static; min-height: 12px; font-size: 10px; line-height: 12px; }
+  .tool { padding: 4px 2px; }
+  .tool__icon { width: 40px; height: 40px; }
+  .sudoku-keys { display: none; }
+}
