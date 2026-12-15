@@ -2,21 +2,19 @@
 <html lang="nl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Woordzoeker · Puzzelkamer</title>
-    <meta name="description" content="Zoek alle verstopte woorden in het letterraster. Acht thema's, drie niveaus." />
-    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-
-
-    <link rel="stylesheet" href="../../css/fonts.css" />
-    <link rel="stylesheet" href="../../css/base.css" />
-    <link rel="stylesheet" href="../../css/game-shell.css" />
-    <link rel="stylesheet" href="./woordzoeker.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Woordzoeker · SpeelKamer</title>
+    <link rel="stylesheet" href="../../css/style.css" />
   </head>
-  <body class="game-page woordzoeker-page">
-    <!-- De kopbalk en het spel worden door main.js opgebouwd -->
-    <main id="game" class="game-main"></main>
+  <body>
+    <header>
+      <a href="../../">← Terug naar menu</a>
+      <h1>Woordzoeker</h1>
+    </header>
 
-    <script type="module" src="./main.js"></script>
+    <!-- Hier komt het spel. woordzoeker.js vult dit element. -->
+    <main id="spel"></main>
+
+    <script src="woordzoeker.js"></script>
   </body>
 </html>

@@ -2,50 +2,40 @@
 <html lang="nl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Puzzelkamer · Wordle, Sudoku en Woordzoeker</title>
-    <meta name="description" content="Speel Wordle, Sudoku en Woordzoeker in het Nederlands, gratis in je browser." />
-    <meta name="theme-color" content="#c6a7cf" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-
-
-    <!-- Basis + menu -->
-    <link rel="stylesheet" href="css/fonts.css" />
-    <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/menu.css" />
-
-    <!-- Ontwerpen van de tegels (één bestand per ontwerp) -->
-    <link rel="stylesheet" href="css/tiles/letterform.css" />
-    <link rel="stylesheet" href="css/tiles/portfolio.css" />
-    <link rel="stylesheet" href="css/tiles/forest.css" />
-    <link rel="stylesheet" href="css/tiles/blueprint.css" />
-    <link rel="stylesheet" href="css/tiles/cartoon.css" />
-    <link rel="stylesheet" href="css/tiles/neon.css" />
-    <link rel="stylesheet" href="css/tiles/simple.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpeelKamer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="./">
-        <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="brand__name" data-site-name>Puzzelkamer</span>
-      </a>
-      <p class="site-header__note" data-site-tagline></p>
+    <header>
+      <h1>SpeelKamer</h1>
     </header>
 
-    <main>
-      <h1 class="visually-hidden">Kies een spel</h1>
-      <!-- De tegels worden door js/menu/main.js gevuld vanuit js/menu/games.config.js -->
-      <div id="wall" class="wall"></div>
+    <main class="menu">
+      <a class="vak" href="games/sudoku/">
+        <img src="images/sudoku.png" alt="Sudoku" />
+        <span>Sudoku</span>
+      </a>
+      <a class="vak" href="games/woordzoeker/">
+        <img src="images/woordzoeker.avif" alt="Woordzoeker" />
+        <span>Woordzoeker</span>
+      </a>
+      <a class="vak" href="games/quiz/">
+        <img src="images/quiz.jpg" alt="Quiz" />
+        <span>Quiz</span>
+      </a>
+      <a class="vak" href="games/nummerrader/">
+        <img src="images/nummerrader.jpg" alt="Nummerrader" />
+        <span>Nummerrader</span>
+      </a>
+      <a class="vak" href="games/woordrader/">
+        <img src="images/woordrader.jpg" alt="Woordrader" />
+        <span>Woordrader</span>
+      </a>
     </main>
 
-    <footer class="site-footer">
-      © <span data-year></span> Puzzelkamer · Wordle-woordenlijst gebaseerd op OpenTaal (CC BY 3.0)
-    </footer>
-
-    <noscript>
-      <p style="padding: 24px; text-align: center">Zet JavaScript aan om de spellen te spelen.</p>
-    </noscript>
-
-    <script type="module" src="js/menu/main.js"></script>
+    <script src="js/menu.js"></script>
   </body>
 </html>

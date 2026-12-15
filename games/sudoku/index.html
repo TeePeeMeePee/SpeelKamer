@@ -2,21 +2,19 @@
 <html lang="nl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Sudoku · Puzzelkamer</title>
-    <meta name="description" content="Sudoku in drie niveaus, met notities, hints en automatisch opslaan." />
-    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
-
-
-    <link rel="stylesheet" href="../../css/fonts.css" />
-    <link rel="stylesheet" href="../../css/base.css" />
-    <link rel="stylesheet" href="../../css/game-shell.css" />
-    <link rel="stylesheet" href="./sudoku.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sudoku · SpeelKamer</title>
+    <link rel="stylesheet" href="../../css/style.css" />
   </head>
-  <body class="game-page sudoku-page">
-    <!-- De kopbalk en het spel worden door main.js opgebouwd -->
-    <main id="game" class="game-main"></main>
+  <body>
+    <header>
+      <a href="../../">← Terug naar menu</a>
+      <h1>Sudoku</h1>
+    </header>
 
-    <script type="module" src="./main.js"></script>
+    <!-- Hier komt het spel. sudoku.js vult dit element. -->
+    <main id="spel"></main>
+
+    <script src="sudoku.js"></script>
   </body>
 </html>
