@@ -1,0 +1,221 @@
+/* sudoku.css — opmaak die alleen voor Sudoku is.
+   De kleuren (--panel, --field, --ink) komen uit css/style.css. */
+
+.sudoku {
+  max-width: 560px;
+  margin: 32px auto;
+  padding: 0 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Bovenbalk: niveaus en tijd ---------- */
+.balk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.niveaus {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.niveaus button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Het gekozen niveau krijgt een donkere achtergrond */
+.niveaus button.actief {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.tijd {
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 28px;
+}
+
+/* ---------- Het bord ---------- */
+.bord {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 18px 50px rgba(70, 40, 110, 0.2);
+}
+
+.vakje {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid rgba(61, 31, 20, 0.2);
+  border-bottom: 1px solid rgba(61, 31, 20, 0.2);
+  background: transparent;
+  color: #5b4a9b; /* cijfers die jij invult: paars */
+  font: 600 clamp(18px, 5vw, 30px) / 1 Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Laatste kolom en laatste rij: geen extra lijn, de rand van het bord is er al */
+.vakje:nth-child(9n) {
+  border-right: 0;
+}
+.vakje:nth-child(n + 73) {
+  border-bottom: 0;
+}
+
+/* Dikke lijnen tussen de blokken van 3x3 (de klassen zet sudoku.js) */
+.vakje.dik-rechts {
+  border-right: 3px solid var(--ink);
+}
+.vakje.dik-onder {
+  border-bottom: 3px solid var(--ink);
+}
+
+/* Cijfers die al in de puzzel stonden: donker en dik */
+.vakje.vast {
+  color: var(--ink);
+  font-weight: 800;
+  cursor: default;
+}
+
+/* Zelfde rij, kolom of blok als het gekozen vakje */
+.vakje.zelfde-lijn {
+  background: var(--field);
+}
+
+/* Hetzelfde cijfer als in het gekozen vakje */
+.vakje.zelfde-cijfer {
+  background: #e6dff5;
+}
+
+/* Het gekozen vakje zelf */
+.vakje.gekozen {
+  background: #cfc6ea;
+}
+
+/* Een cijfer dat botst met een ander cijfer in dezelfde rij, kolom of blok */
+.vakje.fout {
+  color: #b93815;
+  background: #fde1d3;
+}
+
+/* ---------- Cijferknoppen ---------- */
+.cijfers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.cijfers button {
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 700 22px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.cijfers button:hover:not(:disabled) {
+  background: #fff;
+}
+
+/* Een cijfer dat al 9 keer goed op het bord staat: vaag en niet meer te klikken */
+.cijfers button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Notities ---------- */
+
+/* Een vakje met notities: 9 kleine plekjes in een raster van 3x3 */
+.vakje.met-notities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 2px;
+}
+
+.notitie {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: clamp(8px, 1.8vw, 11px);
+  font-weight: 600;
+}
+
+/* Knop om de notitiemodus aan en uit te zetten */
+.notitie-knop {
+  padding: 12px 22px;
+  border: 2px solid var(--panel);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: 700 17px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.notitie-knop.aan {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* In de notitiemodus zien de cijferknoppen er lichter uit, zodat je ziet dat je notities zet */
+.notitie-modus .cijfers button {
+  color: var(--muted);
+  font-size: 16px;
+  font-style: italic;
+}
+
+/* ---------- Nieuw spel, melding en tip ---------- */
+.acties {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nieuw {
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--panel);
+  font: 700 17px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.melding {
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid #9fd3b8;
+  border-radius: 16px;
+  background: #e2f2e9;
+  text-align: center;
+  font-weight: 600;
+}
+
+.tip {
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}

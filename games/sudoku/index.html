@@ -5,15 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sudoku · SpeelKamer</title>
     <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="sudoku.css" />
   </head>
   <body>
     <header>
-      <a href="../../">← Terug naar menu</a>
       <h1>Sudoku</h1>
+      <a href="../../">Terug naar menu</a>
     </header>
 
-    <!-- Hier komt het spel. sudoku.js vult dit element. -->
-    <main id="spel"></main>
+    <main class="sudoku">
+      <!-- Bovenaan: moeilijkheid kiezen en de tijd -->
+      <div class="balk">
+        <div class="niveaus">
+          <button data-niveau="makkelijk">Makkelijk</button>
+          <button data-niveau="normaal">Normaal</button>
+          <button data-niveau="moeilijk">Moeilijk</button>
+        </div>
+        <span id="tijd" class="tijd">0:00</span>
+      </div>
+
+      <!-- Het speelbord: sudoku.js maakt hier 81 vakjes in -->
+      <div id="bord" class="bord"></div>
+
+      <!-- Melding als de sudoku is opgelost (eerst verborgen) -->
+      <p id="melding" class="melding" hidden></p>
+
+      <!-- Knoppen om een cijfer in te vullen -->
+      <div class="cijfers">
+        <button data-cijfer="1">1</button>
+        <button data-cijfer="2">2</button>
+        <button data-cijfer="3">3</button>
+        <button data-cijfer="4">4</button>
+        <button data-cijfer="5">5</button>
+        <button data-cijfer="6">6</button>
+        <button data-cijfer="7">7</button>
+        <button data-cijfer="8">8</button>
+        <button data-cijfer="9">9</button>
+        <button data-cijfer="0">Wis</button>
+      </div>
+
+      <div class="acties">
+        <!-- Wisselt tussen gewoon invullen en notities zetten (of druk op N) -->
+        <button id="notities" class="notitie-knop" aria-pressed="false">✏️ Notities: uit</button>
+        <button id="nieuw" class="nieuw">Nieuw spel</button>
+      </div>
+    </main>
 
     <script src="sudoku.js"></script>
   </body>
