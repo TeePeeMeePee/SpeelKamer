@@ -1,0 +1,151 @@
+/* woordrader.css — opmaak die alleen voor Woordrader is.
+   De kleuren (--panel, --ink, --muted) komen uit css/style.css. */
+
+/* De drie kleuren voor de uitslag van een letter */
+:root {
+  --goed: #2a9d6f;  /* groen: goede letter op de goede plek */
+  --bijna: #e0a030; /* oranje: letter zit in het woord, maar op een andere plek */
+  --fout: #8c8299;  /* grijs: letter zit niet in het woord */
+}
+
+.woordrader {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.uitleg {
+  margin: 0;
+  color: #fff;
+  text-align: center;
+  line-height: 1.9;
+}
+
+/* De kleine gekleurde vakjes in de uitleg */
+.voorbeeld {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ---------- Het bord ---------- */
+.bord {
+  display: grid;
+  gap: 8px;
+}
+
+.rij {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.tegel {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 14vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--ink);
+  font: 800 clamp(24px, 7vw, 32px) / 1 var(--display);
+  text-transform: uppercase;
+}
+
+/* Een tegel waar je nu een letter in hebt getypt */
+.tegel.gevuld {
+  background: var(--panel);
+}
+
+/* ---------- Kleuren voor tegels én toetsen ---------- */
+.goed {
+  background: var(--goed);
+  color: #fff;
+}
+.bijna {
+  background: var(--bijna);
+  color: #fff;
+}
+.fout {
+  background: var(--fout);
+  color: #fff;
+}
+
+/* ---------- Melding ---------- */
+.melding {
+  min-height: 1.5em; /* houdt ruimte vrij, zodat niets verspringt */
+  margin: 0;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Toetsenbord ---------- */
+.toetsenbord {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toets-rij {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.toets {
+  flex: 1;
+  max-width: 44px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 700 16px Manrope, system-ui, sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Enter en wissen zijn breder */
+.toets.breed {
+  max-width: 72px;
+  flex: 1.6;
+  font-size: 13px;
+}
+
+/* Toetsen krijgen dezelfde kleuren als de tegels.
+   (Nog een keer nodig, omdat .toets hierboven de achtergrond anders weer overschrijft.) */
+.toets.goed {
+  background: var(--goed);
+  color: #fff;
+}
+.toets.bijna {
+  background: var(--bijna);
+  color: #fff;
+}
+.toets.fout {
+  background: var(--fout);
+  color: #fff;
+}
+
+/* ---------- Nieuw woord ---------- */
+.nieuw {
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--panel);
+  font: 700 17px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}

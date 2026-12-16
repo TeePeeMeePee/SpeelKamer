@@ -5,16 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Woordrader · SpeelKamer</title>
     <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="woordrader.css" />
   </head>
   <body>
     <header>
-      <a href="../../">← Terug naar menu</a>
       <h1>Woordrader</h1>
+      <a href="../../">Terug naar menu</a>
     </header>
 
-    <!-- Hier komt het spel. woordrader.js vult dit element. -->
-    <main id="spel"></main>
+    <main class="woordrader">
+      <p class="uitleg">
+        Raad het woord van 5 letters in 6 beurten.
+        <span class="voorbeeld goed">G</span> goede plek,
+        <span class="voorbeeld bijna">B</span> zit erin maar op een andere plek,
+        <span class="voorbeeld fout">F</span> zit er niet in.
+      </p>
 
+      <!-- Het bord: woordrader.js maakt hier 6 rijen van 5 tegels in -->
+      <div id="bord" class="bord"></div>
+
+      <!-- Hier komen korte berichten, zoals "Te kort" of "Goed geraden!" -->
+      <p id="melding" class="melding"></p>
+
+      <!-- Het toetsenbord op het scherm: woordrader.js maakt hier de toetsen in -->
+      <div id="toetsenbord" class="toetsenbord"></div>
+
+      <button id="nieuw" class="nieuw">Nieuw woord</button>
+    </main>
+
+    <!-- Eerst de woordenlijst, dan het spel (dat de lijst gebruikt) -->
+    <script src="woorden.js"></script>
     <script src="woordrader.js"></script>
   </body>
 </html>
